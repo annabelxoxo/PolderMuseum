@@ -5,14 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Wat neem je mee — een immersive experience voor het Poldermuseum Lillo over de polderdorpen die verdwenen voor de haven van Antwerpen.">
 <meta name="theme-color" content="#100d0a">
-<title>Wat neem je mee - Poldermuseum Lillo</title>
+<title>Wat neem je mee — Poldermuseum Lillo</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<canvas id="wereld" aria-hidden="true"></canvas>
+<div id="toneel" aria-hidden="true">
+
+  <div id="kamer" class="doek">
+    <div class="toneelvlak">
+
+      <img class="achtergrond laag" data-diepte="0.2" src="beelden/kamer.svg" alt="">
+
+      <div class="laag" data-diepte="1">
+        <img id="svg-koffer" src="beelden/koffer.svg" alt=""
+             style="--x:39.25%; --y:32%; --b:17.75%">
+        <div id="kofferinhoud"></div>
+
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="schoollei"   style="--x:9.1%;  --y:35.2%; --b:9.4%"><img src="beelden/schoollei.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="weegschaal"  style="--x:64.3%; --y:47.2%; --b:8.3%"><img src="beelden/weegschaal.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="poffer"      style="--x:31.1%; --y:28.2%; --b:6.5%"><img src="beelden/poffer.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="klokkentouw" style="--x:89.3%; --y:0%;    --b:2.6%"><img src="beelden/klokkentouw.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="melkkan"     style="--x:59%;   --y:44.2%; --b:6.3%"><img src="beelden/melkkan.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="trouwfoto"   style="--x:52.8%; --y:17.2%; --b:7.6%"><img src="beelden/trouwfoto.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="spade"       style="--x:21.3%; --y:39%;   --b:6.9%"><img src="beelden/spade.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="glas"        style="--x:75.9%; --y:50%;   --b:3.5%"><img src="beelden/glas.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="brief"       style="--x:28.3%; --y:52.8%; --b:9.6%"><img src="beelden/brief.svg" alt=""></button>
+        <button class="vw" tabindex="-1" aria-hidden="true" data-id="knikkers"    style="--x:13.3%; --y:85.3%; --b:6.3%"><img src="beelden/knikkers.svg" alt=""></button>
+      </div>
+
+      <img id="zandlaag" src="beelden/zand.svg" alt="">
+    </div>
+  </div>
+
+  <div id="vertrek" class="doek">
+    <div class="toneelvlak">
+      <img class="achtergrond" src="beelden/straat-grond.svg" alt="">
+      <img class="achtergrond verlaag" data-ver="0.4" src="beelden/straat-ver.svg" alt="">
+      <img class="achtergrond verlaag" data-ver="1" src="beelden/straat-dichtbij.svg" alt="">
+    </div>
+  </div>
+
+  <div id="luchtbeeld" class="doek">
+    <div class="toneelvlak">
+      <img id="jaar1966" class="achtergrond" src="beelden/polder-1966.svg" alt="">
+      <img id="jaar2026" class="achtergrond" src="beelden/haven-2026.svg" alt="">
+      <div id="torenmerk"></div>
+    </div>
+  </div>
+
+</div>
+
 <div id="vignet" aria-hidden="true"></div>
-<div id="korrel" aria-hidden="true"></div>
 
 <p id="melding" class="sr" role="status" aria-live="polite"></p>
 
@@ -26,4 +70,120 @@
     </div>
   </section>
 
- 
+
+  <section class="scherm" id="s-intro" data-scherm="intro" hidden>
+    <div class="mid smal">
+      <p class="regel" id="i0">12 maart 1966</p>
+      <p class="regel plaats" id="i1">Wilmarsdonk</p>
+      <p class="regel" id="i2">Over drie uur komt de vrachtwagen.</p>
+      <p class="regel" id="i3">Dit huis staat er morgen niet meer.</p>
+      <p class="regel nadruk" id="i4">Je mag meenemen wat in één koffer past.</p>
+    </div>
+  </section>
+
+  <section class="scherm" id="s-persona" data-scherm="persona" hidden>
+    <div class="mid smal">
+      <h2 class="titel">Wie ben jij vandaag?</h2>
+      <div class="personas" id="personalijst"></div>
+    </div>
+  </section>
+
+  <section class="scherm doorlaat" id="s-kamer" data-scherm="kamer" hidden>
+    <header class="kamerkop">
+      <div>
+        <h2 class="kamertitel">Je woonkamer</h2>
+        <p class="klok" id="klok">Nog twee uur en veertig minuten</p>
+      </div>
+      <div class="kopknoppen">
+        <button type="button" class="ikoon" id="knop-lijst" aria-pressed="false">Lijst</button>
+        <button type="button" class="ikoon" id="knop-geluid" aria-pressed="true">Geluid aan</button>
+      </div>
+    </header>
+
+    <p class="kamerinstructie" id="kamerinstructie">
+      Raak aan wat je wil meenemen. <strong>Er passen er vier in.</strong>
+    </p>
+
+
+    <div class="lijst" id="objectlijst" role="group" aria-label="Voorwerpen in de kamer"></div>
+
+    <footer class="koffer" id="koffer">
+      <span class="kofferlabel">In de koffer</span>
+      <div class="plaatsen" id="plaatsen" aria-hidden="true"></div>
+      <span class="kofferteller" id="kofferteller">0 van 4</span>
+    </footer>
+  </section>
+
+  <div class="paneel" id="s-object" hidden role="dialog" aria-modal="true" aria-labelledby="objectnaam">
+    <div class="paneelbinnen">
+      <p class="fluister" id="objectnummer">Voorwerp</p>
+      <h3 class="objectnaam" id="objectnaam"></h3>
+      <p class="objectverhaal" id="objectverhaal"></p>
+      <div class="keuzes">
+        <button type="button" class="knop vol" id="knop-mee">In de koffer</button>
+        <button type="button" class="knop leeg" id="knop-laat">Laten liggen</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="scherm zwart" id="s-sluiten" data-scherm="sluiten" hidden>
+    <div class="mid">
+      <div class="kofferbeeld" aria-hidden="true"><span></span><span></span></div>
+      <p class="groot">Vier voorwerpen.</p>
+    </div>
+  </section>
+
+  <section class="scherm doorlaat" id="s-achter" data-scherm="achter" hidden>
+    <div class="bovenaan">
+      <h2 class="groot">En dit blijft achter.</h2>
+      <p class="achterlijst" id="achterlijst"></p>
+    </div>
+  </section>
+
+  <section class="scherm doorlaat" id="s-vertrek" data-scherm="vertrek" hidden>
+    <div class="onderaan">
+      <p class="ondertitel" id="vertrekondertitel"></p>
+    </div>
+  </section>
+
+
+  <section class="scherm doorlaat" id="s-vandaag" data-scherm="vandaag" hidden>
+    <div class="bovenaan">
+      <h2 class="groot" id="vandaagtitel">Hier stond jouw huis.</h2>
+    </div>
+    <div class="onderaan">
+      <label class="jaarlabel" for="jaarschuif"><span id="jaartal">1966</span></label>
+      <input type="range" id="jaarschuif" min="0" max="100" value="0"
+             aria-label="Schuif tussen 1966 en vandaag">
+      <p class="hint" id="vandaaghint">Sleep om terug te kijken</p>
+      <button type="button" class="knop leeg klein" id="knop-verder">Verder</button>
+    </div>
+  </section>
+
+  <section class="scherm zwart" id="s-route" data-scherm="route" hidden>
+    <div class="mid smal">
+      <h2 class="titel">Je vier voorwerpen bestaan echt.</h2>
+      <p class="onder">Ze staan hier, in dit museum.</p>
+      <div class="route" id="routelijst"></div>
+      <div class="routevoet">
+        <p class="hint">Maak een foto van dit scherm om je route mee te nemen.</p>
+        <button type="button" class="knop leeg klein" id="knop-opnieuw">Opnieuw beginnen</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<p class="ondertiteling" id="ondertiteling" aria-hidden="true"></p>
+
+<noscript>
+  <div class="noscript">
+    <h1>Wat neem je mee</h1>
+    <p>Deze ervaring heeft JavaScript nodig. Zet het aan, of vraag aan de balie
+       van het Poldermuseum naar de begeleide versie van deze installatie.</p>
+  </div>
+</noscript>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

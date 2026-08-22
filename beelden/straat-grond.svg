@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4d4438"/><stop offset="100%" stop-color="#8d7654"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1600" height="760" fill="url(#lucht)"/>
+  <rect x="0" y="740" width="1600" height="260" fill="#4a3b28"/>
+  <polygon points="700,750 900,750 1250,1000 350,1000" fill="#3d3122"/>
+</svg>
