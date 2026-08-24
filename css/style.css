@@ -36,6 +36,187 @@ html, body {
 
 body { touch-action: manipulation; }
 
+/* 
+   DE TONELEN
+
+   Drie tonelen liggen op elkaar; er is er telkens één zichtbaar.
+   Binnen elk toneel ligt een vlak van 16:10 dat altijd het hele
+   scherm vult. Alles wat erop staat, wordt in procenten van dat
+   vlak geplaatst — zo blijft het uitgelijnd op elk scherm.
+    */
+
+#toneel {
+  position: fixed; inset: 0; z-index: 0;
+  overflow: hidden;
+  background: var(--diep);
+}
+.doek {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.doek.zichtbaar { opacity: 1; pointer-events: auto; }
+
+.toneelvlak {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width:  max(100vw, calc(100vh * 1.6));
+  height: max(100vh, calc(100vw / 1.6));
+}
+.achtergrond {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+.laag { position: absolute; inset: 0; transition: transform 0.5s cubic-bezier(.2,.7,.3,1), filter 5s ease; }
+
+/*  de woonkamer  */
+#kamer { filter: brightness(var(--sfeer)); transition: filter 1.4s ease; }
+
+/* De koffer en de tien voorwerpen staan op hun plek met --x, --y en --b. */
+#svg-koffer, .vw {
+  position: absolute;
+  left: var(--x); top: var(--y); width: var(--b);
+  height: auto;
+}
+#svg-koffer { display: block; transition: opacity 0.9s ease, transform 0.9s ease; }
+#svg-koffer.weg { opacity: 0; transform: translateY(-50px) scale(0.92); }
+
+.vw {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  transition: transform 0.9s cubic-bezier(.4,0,.2,1), opacity 0.8s ease;
+}
+.vw img { width: 100%; height: auto; display: block; pointer-events: none; }
+
+.vw::after {
+  content: ''; position: absolute;
+  inset: -1.4vmin;
+  min-width: 60px; min-height: 60px;
+  left: 50%; top: 50%; translate: -50% -50%;
+  width: calc(100% + 2.8vmin); height: calc(100% + 2.8vmin);
+}
+.vw img { transition: transform 0.3s ease, filter 0.3s ease; }
+.vw:hover img, .vw:focus-visible img {
+  transform: translateY(-1.2vmin) scale(1.05);
+  filter: drop-shadow(0 6px 26px rgba(255, 211, 154, 0.55)) brightness(1.16);
+}
+.vw:focus-visible { outline: 3px solid var(--warm); outline-offset: 6px; }
+.vw.weggenomen { opacity: 0; pointer-events: none; }
+.vw.begraven {
+  transform: translateY(2vmin) rotate(4deg);
+  opacity: 0;
+  transition: transform 2.4s ease, opacity 2.4s ease;
+}
+
+/* wat je meeneemt, stapelt zich op in de koffer */
+#kofferinhoud { position: absolute; left: 40.5%; top: 44.6%; width: 15.5%; transition: opacity 0.9s ease; }
+#kofferinhoud.weg { opacity: 0; }
+.pakje {
+  position: absolute;
+  left: calc((var(--n) % 2) * 52%);
+  top: calc(floor(var(--n) / 2) * 2.6vmin);
+  width: 46%; height: 2vmin;
+  border-radius: 3px;
+  background: #a89070;
+  animation: inleggen 0.5s ease backwards;
+}
+.pakje:nth-child(2) { background: #9c8161; }
+.pakje:nth-child(3) { background: #7d6a52; }
+.pakje:nth-child(4) { background: #b6a184; }
+@keyframes inleggen {
+  from { opacity: 0; transform: translateY(-26px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* het zand dat de kamer inneemt.
+   Het staat net onder het toneel en schuift naar boven; het loopt met
+   opzet door tot onder de rand, zodat er nooit een streep zwart zichtbaar is. 
+*/
+#zandlaag {
+  position: absolute; left: 0; top: 100%;
+  width: 100%; height: 60%;
+  transition: transform 5s linear;
+}
+#kamer.zandt #zandlaag { transform: translateY(-95%); }
+#kamer.zandt .laag { filter: brightness(0.5); }
+
+/*  het vertrek 
+   De grond en de lucht blijven staan; de twee huizenlagen krimpen naar
+   het verdwijnpunt. Wat dichtbij staat krimpt sneller dan de toren, en
+   daardoor lijkt het alsof je achteruit de straat uit loopt. 
+*/
+#vertrek { transition: filter 12s ease; }
+#vertrek.weglopen { filter: saturate(0.28) brightness(0.62); }
+.verlaag {
+  transform-origin: 50% 74%;
+  transition: transform 13s cubic-bezier(.3,.55,.4,1);
+}
+#vertrek.weglopen .verlaag[data-ver="0.4"] { transform: scale(0.55); }
+#vertrek.weglopen .verlaag[data-ver="1"]   { transform: scale(0.16); }
+
+/*  het luchtbeeld  */
+#jaar1966 { opacity: clamp(0, calc((0.52 - var(--jaar)) / 0.52), 1); }
+#jaar2026 { opacity: clamp(0, calc((var(--jaar) - 0.48) / 0.52), 1); }
+#torenmerk {
+  position: absolute; left: 50%; top: 47%;
+  width: 5.8%; aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 0.45vmin solid var(--warm);
+  border-radius: 50%;
+  animation: torenpuls 2.8s ease-in-out infinite;
+}
+#torenmerk::after {
+  content: ''; position: absolute; inset: 32%;
+  background: var(--warm); border-radius: 50%;
+}
+@keyframes torenpuls {
+  0%, 100% { opacity: 0.55; scale: 0.94; }
+  50%      { opacity: 1;    scale: 1.06; }
+}
+
+/* vignet: donkere randen, zodat de tekst altijd leesbaar blijft */
+#vignet {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%,
+    rgba(0,0,0,0) 32%, rgba(0,0,0,0.38) 72%, rgba(0,0,0,0.78) 100%);
+}
+
+/*  schermen  */
+/* De schermlaag ligt over de tekening. Ze laat kliks door tenzij een
+   element ze zelf opvangt; anders kan je de voorwerpen niet aanraken. */
+#ui { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+
+.scherm {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: var(--rand);
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  pointer-events: none;
+}
+.scherm.actief { opacity: 1; pointer-events: auto; }
+.scherm.doorlaat { pointer-events: none; }
+.scherm.doorlaat button,
+.scherm.doorlaat input,
+.scherm.doorlaat .kopknoppen { pointer-events: auto; }
+
+
+.lijst { pointer-events: none; }
+.lijst.zichtbaar { pointer-events: auto; }
+
+.scherm.zwart { background: var(--diep); }
+
+.mid {
+  margin: auto; text-align: center;
+  max-width: min(92vw, 34ch);
+}
+.mid.smal { max-width: min(92vw, 30ch); }
+#s-route .mid { max-width: min(94vw, 640px); }
+.bovenaan { margin: 0 auto auto; text-align: center; max-width: 34ch; padding-top: 2vh; }
+.onderaan { margin: auto auto 0; text-align: center; width: 100%; max-width: 640px; }
+
+
 /*  typografie  */
 .groot {
   font-size: clamp(30px, 5.6vw, 62px);
