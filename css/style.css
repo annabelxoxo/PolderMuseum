@@ -500,3 +500,44 @@ body { touch-action: manipulation; }
 }
 .achterlijst span { display: block; transition: opacity 1.4s ease, transform 1.4s ease; }
 .achterlijst span.weg { opacity: 0.16; transform: translateY(14px); }
+
+
+/*  S8/S9  */
+.ondertitel {
+  font-family: var(--ui);
+  font-size: clamp(15px, 1.8vw, 20px);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--inkt-zacht);
+  margin: 0 0 2vh;
+}
+.jaarlabel {
+  display: block;
+  font-family: var(--ui);
+  font-size: clamp(19px, 2.4vw, 26px);
+  letter-spacing: 0.22em;
+  color: var(--warm);
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#jaarschuif {
+  width: min(78vw, 460px);
+  height: 44px;
+  -webkit-appearance: none; appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+#jaarschuif::-webkit-slider-runnable-track {
+  height: 3px; background: var(--lijn); border-radius: 2px;
+}
+#jaarschuif::-moz-range-track { height: 3px; background: var(--lijn); border-radius: 2px; }
+#jaarschuif::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 34px; height: 34px; margin-top: -16px;
+  background: var(--zand); border-radius: 50%;
+  border: 3px solid var(--diep);
+}
+#jaarschuif::-moz-range-thumb {
+  width: 34px; height: 34px;
+  background: var(--zand); border-radius: 50%; border: 3px solid var(--diep);
+}
+#jaarschuif:focus-visible { outline: 2px solid var(--warm); outline-offset: 6px; }
