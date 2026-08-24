@@ -254,3 +254,22 @@ body { touch-action: manipulation; }
 }
 .puls { animation: puls 3.6s ease-in-out infinite; }
 @keyframes puls { 0%,100% { opacity: 0.42; } 50% { opacity: 0.95; } }
+
+*  S1 intro  */
+#s-intro .regel {
+  font-size: clamp(21px, 2.9vw, 32px);
+  line-height: 1.5;
+  margin: 0 0 1.15em;
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+#s-intro .regel.zichtbaar { opacity: 1; transform: none; }
+#s-intro .plaats {
+  font-family: var(--ui);
+  letter-spacing: 0.3em; text-transform: uppercase;
+  font-size: clamp(13px, 1.5vw, 16px);
+  color: var(--warm);
+  margin-top: -0.7em; margin-bottom: 2.4em;
+}
+#s-intro .nadruk { color: var(--warm); }
