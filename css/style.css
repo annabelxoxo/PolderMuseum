@@ -36,3 +36,40 @@ html, body {
 
 body { touch-action: manipulation; }
 
+/*  typografie  */
+.groot {
+  font-size: clamp(30px, 5.6vw, 62px);
+  line-height: 1.12;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 26px rgba(0,0,0,0.75);
+}
+.titel {
+  font-size: clamp(27px, 4.4vw, 46px);
+  line-height: 1.18; font-weight: 400; margin: 0 0 0.7em;
+  text-shadow: 0 2px 26px rgba(0,0,0,0.75);
+}
+.onder {
+  font-family: var(--ui);
+  font-size: clamp(15px, 1.7vw, 19px);
+  color: var(--inkt-zacht);
+  margin: -0.4em 0 1.8em;
+  letter-spacing: 0.02em;
+}
+.fluister {
+  font-family: var(--ui);
+  font-size: clamp(12px, 1.3vw, 14px);
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--inkt-zacht);
+  margin: 0 0 1.6em;
+}
+.hint {
+  font-family: var(--ui);
+  font-size: clamp(14px, 1.5vw, 17px);
+  color: var(--inkt-zacht);
+  letter-spacing: 0.05em;
+  margin: 2.4em 0 0;
+}
+.puls { animation: puls 3.6s ease-in-out infinite; }
+@keyframes puls { 0%,100% { opacity: 0.42; } 50% { opacity: 0.95; } }
