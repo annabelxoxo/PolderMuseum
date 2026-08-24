@@ -599,3 +599,25 @@ body { touch-action: manipulation; }
   display: flex; flex-direction: column; justify-content: center;
   padding: var(--rand); text-align: center;
 }
+
+/*  minder beweging  */
+@media (prefers-reduced-motion: reduce) {
+  .vw, #kamer .laag, .toneelvlak { transition-duration: 0.3s; }
+  .puls { animation: none; opacity: 0.8; }
+  .kofferbeeld { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+  #s-intro .regel { transition: opacity 0.3s ease; transform: none; }
+}
+
+/*  smalle schermen  */
+@media (max-width: 620px) {
+  .lijst { grid-template-columns: 1fr; }
+  .koffer { gap: 12px; padding: 12px 16px; }
+  .plaats { width: 28px; height: 28px; }
+  .kamerinstructie { bottom: calc(var(--rand) + 84px); }
+}
+
+/*  staand scherm in het museum (installatiemodus)  */
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 3/4) {
+  .mid { max-width: 22ch; }
+}
