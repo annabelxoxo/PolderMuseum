@@ -489,3 +489,14 @@ body { touch-action: manipulation; }
   70% { transform: scaleY(0.97); }
   100% { transform: none; }
 }
+
+/*  S7 achterblijven  */
+.achterlijst {
+  font-family: var(--ui);
+  font-size: clamp(14px, 1.7vw, 18px);
+  line-height: 2.1;
+  color: var(--inkt-zacht);
+  margin-top: 1.4em;
+}
+.achterlijst span { display: block; transition: opacity 1.4s ease, transform 1.4s ease; }
+.achterlijst span.weg { opacity: 0.16; transform: translateY(14px); }
