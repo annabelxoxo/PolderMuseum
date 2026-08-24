@@ -1,0 +1,38 @@
+
+:root {
+  --inkt:      #f2ece0;
+  --inkt-zacht:#b7ab97;
+  --diep:      #100d0a;
+  --warm:      #ffd39a;
+  --warm-diep: #c98b3f;
+  --zand:      #d9c49a;
+  --lijn:      rgba(242, 236, 224, 0.26);
+  --paneel:    #17130f;
+
+  --tekst: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --rand: clamp(20px, 4.4vw, 64px);
+
+  --sfeer: 1;  
+  --jaar: 0;    
+}
+
+* { box-sizing: border-box; }
+
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0; padding: 0;
+  height: 100%;
+  background: var(--diep);
+  color: var(--inkt);
+  font-family: var(--tekst);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body { touch-action: manipulation; }
+
