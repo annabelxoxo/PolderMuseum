@@ -541,3 +541,25 @@ body { touch-action: manipulation; }
   background: var(--zand); border-radius: 50%; border: 3px solid var(--diep);
 }
 #jaarschuif:focus-visible { outline: 2px solid var(--warm); outline-offset: 6px; }
+
+
+/*  S10 route  */
+.route { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.routeregel {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+  border: 1px solid var(--lijn);
+  border-left: 3px solid var(--zand);
+  border-radius: 3px;
+  padding: 16px 20px;
+  animation: opkomen 0.7s ease backwards;
+}
+.routeregel b { font-weight: 400; font-size: clamp(17px, 2vw, 21px); flex: 1 1 auto; }
+.routeregel i {
+  flex: 0 0 auto;
+  font-style: normal; font-family: var(--ui);
+  font-size: clamp(12px, 1.3vw, 14px);
+  color: var(--zand); letter-spacing: 0.09em;
+  text-align: right; flex-shrink: 0;
+}
+.routevoet { margin-top: 26px; }
+.routevoet .hint { margin-top: 0; }
